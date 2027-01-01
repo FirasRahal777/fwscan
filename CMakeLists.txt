@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.15)
+project(fwscan LANGUAGES C CXX)
+set(CMAKE_C_STANDARD 99)
+set(PYBIND11_FINDPYTHON ON)
+find_package(pybind11 CONFIG REQUIRED)
+
+pybind11_add_module(_core src/bindings.cpp src/scan.c)
+target_compile_features(_core PRIVATE cxx_std_17)
+target_link_libraries(_core PRIVATE m)
+install(TARGETS _core DESTINATION fwscan)
